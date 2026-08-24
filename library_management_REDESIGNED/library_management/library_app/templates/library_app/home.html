@@ -1,0 +1,105 @@
+{% extends 'library_app/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block topbar %}Welcome to your library dashboard{% endblock %}
+{% block content %}
+<section class="welcome">
+    <div>
+        <span class="eyebrow">OVERVIEW</span>
+        <h1>Welcome to <span>My Library</span> 👋</h1>
+        <p>Manage books, students, and issue/return records from one simple dashboard.</p>
+    </div>
+    <div class="welcome-actions">
+        <a class="btn primary" href="{% url 'issue_book' %}">Issue a Book</a>
+        <a class="btn secondary" href="{% url 'view_books' %}">Browse Books</a>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <a class="stat-card blue" href="{% url 'view_books' %}">
+        <div class="stat-icon">▤</div>
+        <div><span>Total Books</span><strong>{{ total_books }}</strong><small>In catalog</small></div>
+    </a>
+    <a class="stat-card purple" href="{% url 'view_students' %}">
+        <div class="stat-icon">♙</div>
+        <div><span>Total Students</span><strong>{{ total_students }}</strong><small>Registered</small></div>
+    </a>
+    <a class="stat-card orange" href="{% url 'view_issued_books' %}">
+        <div class="stat-icon">⇄</div>
+        <div><span>Books Issued</span><strong>{{ currently_issued }}</strong><small>Currently out</small></div>
+    </a>
+    <a class="stat-card green" href="{% url 'view_issued_books' %}">
+        <div class="stat-icon">✓</div>
+        <div><span>Books Returned</span><strong>{{ returned_books }}</strong><small>Completed returns</small></div>
+    </a>
+</section>
+
+<section class="content-grid">
+    <div class="panel">
+        <div class="panel-head">
+            <div>
+                <span class="eyebrow">QUICK ACTIONS</span>
+                <h2>What would you like to do?</h2>
+            </div>
+        </div>
+        <div class="action-grid">
+            <a href="{% url 'add_book' %}" class="action-card">
+                <span class="action-icon blue-bg">+</span>
+                <span><strong>Add a Book</strong><small>Add a new title to the catalog</small></span>
+                <b>→</b>
+            </a>
+            <a href="{% url 'add_student' %}" class="action-card">
+                <span class="action-icon purple-bg">+</span>
+                <span><strong>Add a Student</strong><small>Register a library member</small></span>
+                <b>→</b>
+            </a>
+            <a href="{% url 'issue_book' %}" class="action-card">
+                <span class="action-icon orange-bg">⇄</span>
+                <span><strong>Issue a Book</strong><small>Check a book out to a student</small></span>
+                <b>→</b>
+            </a>
+            <a href="{% url 'return_book' %}" class="action-card">
+                <span class="action-icon green-bg">↩</span>
+                <span><strong>Return a Book</strong><small>Complete an active issue</small></span>
+                <b>→</b>
+            </a>
+        </div>
+    </div>
+
+    <div class="panel recent-panel">
+        <div class="panel-head">
+            <div>
+                <span class="eyebrow">LATEST</span>
+                <h2>Recent activity</h2>
+            </div>
+            <a class="text-link" href="{% url 'view_issued_books' %}">View all →</a>
+        </div>
+        {% if recent_records %}
+            <div class="recent-list">
+                {% for r in recent_records %}
+                <div class="recent-item">
+                    <div class="recent-avatar">{{ r.admn_no.name|first|upper }}</div>
+                    <div class="recent-info">
+                        <strong>{{ r.admn_no.name }}</strong>
+                        <span>{{ r.book_id.title }}</span>
+                    </div>
+                    <div class="recent-status">
+                        {% if r.return_date %}
+                            <span class="badge success">Returned</span>
+                        {% else %}
+                            <span class="badge warning">Issued</span>
+                        {% endif %}
+                        <small>{{ r.issue_date|date:"d M Y" }}</small>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state compact">
+                <div class="empty-icon">▣</div>
+                <strong>No activity yet</strong>
+                <span>Issue your first book to see recent activity here.</span>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

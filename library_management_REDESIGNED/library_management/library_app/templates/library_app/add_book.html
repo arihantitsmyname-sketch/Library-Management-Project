@@ -1,0 +1,28 @@
+{% extends 'library_app/base.html' %}
+{% block title %}Add a Book{% endblock %}
+{% block topbar %}Add a new title to your library collection.{% endblock %}
+{% block content %}
+<div class="page-title-row">
+    <div><span class="eyebrow">BOOK CATALOG</span><h1>Add a Book</h1><p>Add a new title to your library collection.</p></div>
+    <a class="btn secondary" href="{% url 'view_books' %}">← Back to Books</a>
+</div>
+<div class="form-layout">
+    <div class="form-card">
+        <div class="form-icon">▤</div>
+        <h2>Add a Book</h2>
+        <p class="form-help">Add a new title to your library collection.</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="field"><label for="book_id">Book ID</label><input type="number" id="book_id" name="book_id"  required></div>
+<div class="field"><label for="title">Title</label><input type="text" id="title" name="title"  required></div>
+<div class="field"><label for="author">Author</label><input type="text" id="author" name="author"  required></div>
+<div class="field"><label for="price">Price (₹)</label><input type="number" id="price" name="price" step="0.01" required></div>
+<div class="field"><label for="quantity">Quantity</label><input type="number" id="quantity" name="quantity" min="0" required></div>
+            <button type="submit" class="btn primary full-btn">Add Book</button>
+        </form>
+    </div>
+    <div class="form-side">
+        <div class="tip-card"><span class="tip-icon">i</span><div><strong>Quick tip</strong><p>Enter the details exactly as they appear in your library records.</p></div></div>
+    </div>
+</div>
+{% endblock %}

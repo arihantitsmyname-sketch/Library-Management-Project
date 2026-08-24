@@ -1,0 +1,27 @@
+{% extends 'library_app/base.html' %}
+{% block title %}Add a Student{% endblock %}
+{% block topbar %}Register a new student for library access.{% endblock %}
+{% block content %}
+<div class="page-title-row">
+    <div><span class="eyebrow">STUDENT REGISTRY</span><h1>Add a Student</h1><p>Register a new student for library access.</p></div>
+    <a class="btn secondary" href="{% url 'view_students' %}">← Back to Students</a>
+</div>
+<div class="form-layout">
+    <div class="form-card">
+        <div class="form-icon">♙</div>
+        <h2>Add a Student</h2>
+        <p class="form-help">Register a new student for library access.</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="field"><label for="admn_no">Admission Number</label><input type="number" id="admn_no" name="admn_no"  required></div>
+<div class="field"><label for="name">Student Name</label><input type="text" id="name" name="name"  required></div>
+<div class="field"><label for="student_class">Class</label><input type="text" id="student_class" name="student_class"  required></div>
+<div class="field"><label for="section">Section</label><input type="text" id="section" name="section" maxlength="1" required></div>
+            <button type="submit" class="btn primary full-btn">Add Student</button>
+        </form>
+    </div>
+    <div class="form-side">
+        <div class="tip-card"><span class="tip-icon">i</span><div><strong>Quick tip</strong><p>Enter the details exactly as they appear in your library records.</p></div></div>
+    </div>
+</div>
+{% endblock %}

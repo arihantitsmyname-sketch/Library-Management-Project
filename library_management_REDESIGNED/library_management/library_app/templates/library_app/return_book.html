@@ -1,0 +1,24 @@
+{% extends 'library_app/base.html' %}
+{% block title %}Return a Book{% endblock %}
+{% block topbar %}Complete an active book issue.{% endblock %}
+{% block content %}
+<div class="page-title-row">
+    <div><span class="eyebrow">BOOK RETURN</span><h1>Return a Book</h1><p>Complete an active book issue.</p></div>
+    <a class="btn secondary" href="{% url 'view_issued_books' %}">← View Records</a>
+</div>
+<div class="form-layout">
+    <div class="form-card">
+        <div class="form-icon">↩</div>
+        <h2>Return a Book</h2>
+        <p class="form-help">Complete an active book issue.</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="field"><label for="issue_id">Issue ID</label><input type="number" id="issue_id" name="issue_id"  required></div>
+            <button type="submit" class="btn primary full-btn">Mark as Returned</button>
+        </form>
+    </div>
+    <div class="form-side">
+        <div class="tip-card"><span class="tip-icon">i</span><div><strong>Quick tip</strong><p>Enter the details exactly as they appear in your library records.</p></div></div>
+    </div>
+</div>
+{% endblock %}

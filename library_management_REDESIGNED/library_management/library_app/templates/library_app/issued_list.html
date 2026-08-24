@@ -1,0 +1,39 @@
+{% extends 'library_app/base.html' %}
+{% block title %}Records{% endblock %}
+{% block topbar %}Track every issue and return{% endblock %}
+{% block content %}
+<div class="page-title-row">
+    <div>
+        <span class="eyebrow">TRANSACTIONS</span>
+        <h1>Library Records</h1>
+        <p>Track issued books and completed returns.</p>
+    </div>
+    <div class="button-group">
+        <a class="btn secondary" href="{% url 'return_book' %}">↩ Return Book</a>
+        <a class="btn primary" href="{% url 'issue_book' %}">+ Issue Book</a>
+    </div>
+</div>
+<div class="table-card">
+    {% if records %}
+    <div class="table-wrap">
+    <table>
+        <thead><tr><th>Issue ID</th><th>Student</th><th>Book</th><th>Issue Date</th><th>Return Date</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for r in records %}
+        <tr>
+            <td><span class="id-pill">#{{ r.issue_id }}</span></td>
+            <td><strong>{{ r.admn_no.name }}</strong></td>
+            <td>{{ r.book_id.title }}</td>
+            <td>{{ r.issue_date|date:"d M Y" }}</td>
+            <td>{% if r.return_date %}{{ r.return_date|date:"d M Y" }}{% else %}—{% endif %}</td>
+            <td>{% if r.return_date %}<span class="badge success">Returned</span>{% else %}<span class="badge warning">Issued</span>{% endif %}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% else %}
+    <div class="empty-state"><div class="empty-icon">▣</div><strong>No records yet</strong><span>Issued books will appear here.</span></div>
+    {% endif %}
+</div>
+{% endblock %}

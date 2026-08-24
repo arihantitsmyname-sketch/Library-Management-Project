@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard{% endblock %} · My Library Project</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="{% url 'home' %}">
+            <span class="brand-mark">ML</span>
+            <span>
+                <strong>My Library Project</strong>
+                <small>Library Management System</small>
+            </span>
+        </a>
+
+        <div class="nav-label">MAIN MENU</div>
+        <nav class="nav">
+            <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">
+                <span class="nav-icon">⌂</span><span>Dashboard</span>
+            </a>
+            <a class="nav-link {% if request.resolver_match.url_name == 'view_books' or request.resolver_match.url_name == 'add_book' %}active{% endif %}" href="{% url 'view_books' %}">
+                <span class="nav-icon">▤</span><span>Books</span>
+            </a>
+            <a class="nav-link {% if request.resolver_match.url_name == 'view_students' or request.resolver_match.url_name == 'add_student' %}active{% endif %}" href="{% url 'view_students' %}">
+                <span class="nav-icon">♙</span><span>Students</span>
+            </a>
+            <a class="nav-link {% if request.resolver_match.url_name == 'issue_book' %}active{% endif %}" href="{% url 'issue_book' %}">
+                <span class="nav-icon">⇄</span><span>Issue Book</span>
+            </a>
+            <a class="nav-link {% if request.resolver_match.url_name == 'return_book' %}active{% endif %}" href="{% url 'return_book' %}">
+                <span class="nav-icon">↩</span><span>Return Book</span>
+            </a>
+            <a class="nav-link {% if request.resolver_match.url_name == 'view_issued_books' %}active{% endif %}" href="{% url 'view_issued_books' %}">
+                <span class="nav-icon">▣</span><span>Records</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="footer-icon">▥</div>
+            <div>
+                <strong>Library Desk</strong>
+                <small>Manage your collection</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <span class="topbar-label">LIBRARY MANAGEMENT SYSTEM</span>
+                <span class="topbar-title">{% block topbar %}Smart, simple library management{% endblock %}</span>
+            </div>
+            <a class="topbar-action" href="{% url 'add_book' %}">+ Add Book</a>
+        </header>
+
+        <div class="page">
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li class="{{ message.tags }}">
+                            <span class="message-icon">{% if message.tags == 'success' %}✓{% else %}!{% endif %}</span>
+                            {{ message }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+</div>
+</body>
+</html>
